@@ -13,7 +13,7 @@ const defaultData = {
         {
             id: 'p1', name: 'ไก่ตัน Blox Fruits Lv.2550 (การันตีเผ่า V4)', category: 'ไก่ตัน', price: 299,
             desc: 'เลเวลตัน หมัด Superhuman/Godhuman พร้อมผลถาวรสุ่ม 1 ลูก (ข้อมูลจำลอง)',
-            icon: 'fa-fire', color: 'from-orange-500 to-red-600', image: 'kaiten.jpg', imageName: 'kaiten.jpg',
+            icon: 'fa-fire', color: 'from-orange-500 to-red-600', image: '', imageName: '',
             stocks: ['demo_bf_max01:pass9911', 'demo_bf_max02:pass9922', 'demo_bf_max03:pass9933']
         },
         {
