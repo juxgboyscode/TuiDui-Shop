@@ -5,7 +5,9 @@ const MAX_SLIP_DIMENSION = 1280;
 const MAX_PRODUCT_IMAGE_DIMENSION = 960;
 
 const defaultData = {
-
+    users: [
+        { id: 'u1', username: 'user_demo', password: '123', role: 'user', credit: 500 }
+    ],
     currentUserId: null,
     products: [
         {
@@ -62,7 +64,7 @@ function loadDB() {
         const merged = {
             ...cloneData(defaultData),
             ...parsed,
-            users: Array.isArray(parsed.users) ? parsed.users : cloneData(defaultData.users),
+            users: Array.isArray(parsed.users) && parsed.users.length > 0 ? parsed.users : cloneData(defaultData.users),
             products: Array.isArray(parsed.products) ? parsed.products.map(p => ({
                 image: '',
                 imageName: '',
