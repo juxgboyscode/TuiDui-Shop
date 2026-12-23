@@ -1,5 +1,4 @@
-// Application logic
-const STORAGE_KEY = 'tuidui_shop_demo_data_v4';
+const STORAGE_KEY = 'tuidui_shop_demo_data_v6';
 const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
 const MAX_SLIP_DIMENSION = 1280;
 const MAX_PRODUCT_IMAGE_DIMENSION = 960;
@@ -13,31 +12,31 @@ const defaultData = {
         {
             id: 'p1', name: 'ไก่ตัน Blox Fruits Lv.2550 (การันตีเผ่า V4)', category: 'ไก่ตัน', price: 299,
             desc: 'เลเวลตัน หมัด Superhuman/Godhuman พร้อมผลถาวรสุ่ม 1 ลูก (ข้อมูลจำลอง)',
-            icon: 'fa-fire', color: 'from-orange-500 to-red-600', image: '/tuidui-shop/images-shop/kaiten.jpg', imageName: 'kaiten.jpg',
+            icon: 'fa-fire', color: 'from-orange-500 to-red-600', image: 'images-shop/kaiten.jpg', imageName: 'kaiten.jpg',
             stocks: ['demo_bf_max01:pass9911', 'demo_bf_max02:pass9922', 'demo_bf_max03:pass9933']
         },
         {
             id: 'p2', name: 'สุ่มรหัสไก่ตัน 19 บาท (ลุ้นแจ็คพอต)', category: 'สุ่มรหัส', price: 19,
             desc: 'สุ่มรับรหัสเลเวล 700 - 2550 มีโอกาสลุ้นผลโมจิหรือเสือถาวร (ข้อมูลจำลอง)',
-            icon: 'fa-dice', color: 'from-purple-500 to-pink-600', image: '/tuidui-shop/images-shop/somkaiten.jpg', imageName: 'somkaiten.jpg',
+            icon: 'fa-dice', color: 'from-purple-500 to-pink-600', image: 'images-shop/somkaiten.jpg', imageName: 'somkaiten.jpg',
             stocks: ['demo_rnd_01:abc123', 'demo_rnd_02:def456', 'demo_rnd_03:ghi789', 'demo_rnd_04:jkl012']
         },
         {
             id: 'p3', name: 'รหัสพร้อมเล่น Brookhaven + แต่งตัวครบ', category: 'รหัสพร้อมเล่น', price: 150,
             desc: 'ไอดีสะอาดไม่ผูกเมล พร้อมชุดแฟชั่นสไตล์สตรีทมูลค่ากว่า 1,000 Robux',
-            icon: 'fa-shirt', color: 'from-cyan-500 to-blue-600', image: '/tuidui-shop/images-shop/brook.jpg', imageName: 'brook.jpg',
+            icon: 'fa-shirt', color: 'from-cyan-500 to-blue-600', image: 'images-shop/brook.jpg', imageName: 'brook.jpg',
             stocks: ['demo_bh_01:style777', 'demo_bh_02:style888']
         },
         {
             id: 'p4', name: 'ไก่ตัน King Legacy พร้อมผลปีศาจตื่น', category: 'ไก่ตัน', price: 199,
             desc: 'เลเวลสูง ดาบครบ พร้อมลุยดันเจี้ยนทันที (ข้อมูลจำลอง)',
-            icon: 'fa-crown', color: 'from-yellow-500 to-amber-600', image: '/tuidui-shop/images-shop/king.jpg', imageName: 'king.jpg',
+            icon: 'fa-crown', color: 'from-yellow-500 to-amber-600', image: 'images-shop/king.jpg', imageName: 'king.jpg',
             stocks: []
         },
         {
             id: 'p5', name: 'รหัสพร้อมเล่น Pet Simulator 99', category: 'รหัสพร้อมเล่น', price: 350,
             desc: 'ปลดล็อกด่านครบ พร้อมสัตว์เลี้ยง Huge จำลอง 1 ตัว',
-            icon: 'fa-paw', color: 'from-emerald-500 to-teal-600', image: '/tuidui-shop/images-shop/petsim.jpg', imageName: 'petsim.jpg',
+            icon: 'fa-paw', color: 'from-emerald-500 to-teal-600', image: 'images-shop/petsim.jpg', imageName: 'petsim.jpg',
             stocks: ['demo_ps99_01:pet2026', 'demo_ps99_02:pet2027']
         }
     ],
@@ -67,11 +66,11 @@ function loadDB() {
             users: Array.isArray(parsed.users) && parsed.users.length > 0 ? parsed.users : cloneData(defaultData.users),
             products: Array.isArray(parsed.products) ? parsed.products.map(p => {
                 const fallbackMap = {
-        p1: '/tuidui-shop/images-shop/kaiten.jpg',
-        p2: '/tuidui-shop/images-shop/somkaiten.jpg',
-        p3: '/tuidui-shop/images-shop/brook.jpg',
-        p4: '/tuidui-shop/images-shop/king.jpg',
-        p5: '/tuidui-shop/images-shop/petsim.jpg'
+        p1: 'images-shop/kaiten.jpg',
+        p2: 'images-shop/somkaiten.jpg',
+        p3: 'images-shop/brook.jpg',
+        p4: 'images-shop/king.jpg',
+        p5: 'images-shop/petsim.jpg'
     };
                 const fallbackImg = fallbackMap[p.id] || '';
                 return {
@@ -332,7 +331,7 @@ function setCategory(cat) {
 }
 
 function isSafeImageSrc(src) {
-    return typeof src === 'string' && (src.startsWith('data:image/') || src.startsWith('https://') || src.startsWith('http://') || src.startsWith('images/') || src.startsWith('/images/') || src.startsWith('tuidui-shop/') || src.startsWith('/tuidui-shop/'));
+    return typeof src === 'string' && (src.startsWith('data:image/') || src.startsWith('https://') || src.startsWith('http://') || src.startsWith('images/') || src.startsWith('images-shop/') || src.startsWith('/images-shop/'));
 }
 
 function renderProducts() {
