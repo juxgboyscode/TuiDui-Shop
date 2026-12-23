@@ -1,0 +1,59 @@
+body {
+    background-color: #090d16;
+    background-image:
+        radial-gradient(at 0% 0%, rgba(176, 38, 255, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(0, 242, 254, 0.14) 0px, transparent 50%);
+    background-attachment: fixed;
+    color: #f3f4f6;
+}
+
+.neon-border {
+    box-shadow: 0 0 18px rgba(0, 242, 254, 0.15);
+    border: 1px solid rgba(0, 242, 254, 0.3);
+}
+
+.neon-btn-blue {
+    background: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%);
+    box-shadow: 0 0 15px rgba(0, 198, 255, 0.35);
+    transition: all 0.2s ease;
+}
+
+.neon-btn-blue:hover:not(:disabled) {
+    box-shadow: 0 0 24px rgba(0, 198, 255, 0.65);
+    transform: translateY(-1px);
+}
+
+.neon-btn-purple {
+    background: linear-gradient(90deg, #b026ff 0%, #7b2cbf 100%);
+    box-shadow: 0 0 15px rgba(176, 38, 255, 0.35);
+    transition: all 0.2s ease;
+}
+
+.neon-btn-purple:hover:not(:disabled) {
+    box-shadow: 0 0 24px rgba(176, 38, 255, 0.65);
+    transform: translateY(-1px);
+}
+
+.glass-panel {
+    background: rgba(17, 24, 39, 0.82);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #090d16;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #374151;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00c6ff;
+}
